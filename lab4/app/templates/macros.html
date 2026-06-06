@@ -1,0 +1,73 @@
+{# templates/macros.html #}
+{% macro user_form(form_data, errors, roles, is_edit=False, action_url=None) %}
+<form method="POST" action="{{ action_url or (url_for('create_user') if not is_edit else url_for('edit_user', id=form_data.id)) }}">
+    {% if not is_edit %}
+    <div class="row mb-3">
+        <div class="col-sm-6 col-md-4">
+            <label for="login" class="form-label">Логин <span class="text-danger">*</span></label>
+            <input type="text" class="form-control {% if errors.login %}is-invalid{% endif %}" 
+                   id="login" name="login" value="{{ form_data.login or '' }}" required>
+            {% if errors.login %}
+            <div class="invalid-feedback">{{ errors.login }}</div>
+            {% endif %}
+        </div>
+        <div class="col-sm-6 col-md-4">
+            <label for="password" class="form-label">Пароль <span class="text-danger">*</span></label>
+            <input type="password" class="form-control {% if errors.password %}is-invalid{% endif %}" 
+                   id="password" name="password" required>
+            {% if errors.password %}
+            <div class="invalid-feedback">{{ errors.password }}</div>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="row mb-3">
+        <div class="col-sm-6 col-md-4">
+            <label for="name" class="form-label">Имя <span class="text-danger">*</span></label>
+            <input type="text" class="form-control {% if errors.name %}is-invalid{% endif %}" 
+                   id="name" name="name" value="{{ form_data.name or '' }}" required>
+            {% if errors.name %}
+            <div class="invalid-feedback">{{ errors.name }}</div>
+            {% endif %}
+        </div>
+        <div class="col-sm-6 col-md-4">
+            <label for="lastname" class="form-label">Фамилия</label>
+            <input type="text" class="form-control {% if errors.lastname %}is-invalid{% endif %}" 
+                   id="lastname" name="lastname" value="{{ form_data.lastname or '' }}">
+            {% if errors.lastname %}
+            <div class="invalid-feedback">{{ errors.lastname }}</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-sm-6 col-md-4">
+            <label for="patronym" class="form-label">Отчество</label>
+            <input type="text" class="form-control {% if errors.patronym %}is-invalid{% endif %}" 
+                   id="patronym" name="patronym" value="{{ form_data.patronym or '' }}">
+            {% if errors.patronym %}
+            <div class="invalid-feedback">{{ errors.patronym }}</div>
+            {% endif %}
+        </div>
+        <div class="col-sm-6 col-md-4">
+            <label for="role" class="form-label">Роль</label>
+            <select class="form-select {% if errors.role %}is-invalid{% endif %}" id="role" name="role">
+                <option value="">—</option>
+                {% for role in roles %}
+                <option value="{{ role.name }}" {% if form_data.role == role.name %}selected{% endif %}>
+                    {{ role.name }}
+                </option>
+                {% endfor %}
+            </select>
+            {% if errors.role %}
+            <div class="invalid-feedback">{{ errors.role }}</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-lg btn-success">
+        {% if is_edit %}Сохранить изменения{% else %}Сохранить{% endif %}
+    </button>
+</form>
+{% endmacro %}

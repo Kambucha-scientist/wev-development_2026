@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<table class="table mg-btm">
+        {% if status == 200 %}
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Логин</th>
+                    <th>Имя</th>
+                    <th>Фамилия</th>
+                    <th>Отчество</th>
+                    <th>Роль</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{data['id']}}</td>
+                    <td>{{data['login']}}</td>
+                    <td>{{data['name']}}</td>
+                    <td>{{data['last name']}}</td>
+                    {% if data['patronym'] is not none %}
+                        <td>{{data['patronym']}}</td>
+                    {% else %}
+                        <td>—</td>
+                    {% endif %}
+
+                    {% if data['role'] is not none %}
+                        <td>{{data['role']}}</td>
+                    {% else %}
+                        <td>—</td>
+                    {% endif %}                    
+                 </tr>    
+            </tbody>
+        {% elif status==400 %}
+            <h1 class="display-1">400</h1>
+            <h2>Bad request. Try again</h2>
+        {% elif status==404 %}
+            <h1 class="display-1">404</h1>
+            <h2>Not found. Try again</h2>
+        {% endif %} 
+    </table>
+{% endblock %}
