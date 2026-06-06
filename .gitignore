@@ -1,0 +1,5 @@
+**/ve/
+.pyvenv.cfg
+**/__pycache__
+**/.env
+**/project.db

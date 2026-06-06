@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 offset-md-3 text-center">
+        <h2 class="mb-4">Счётчик посещений</h2>
+        <div class="alert alert-info">
+            <p class="lead mb-0">Вы посетили эту страницу <strong>{{ visits }}</strong> раз.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

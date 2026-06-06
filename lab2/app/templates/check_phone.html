@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <h2 class="mb-4">Проверка номера телефона</h2>
+        <form method="post">
+            <div class="mb-3">
+                <label for="phone" class="form-label">Введите номер телефона</label>
+                <input type="text" class="form-control {% if error %}is-invalid{% endif %}" 
+                       id="phone" name="phone" value="{{ phone_raw }}" 
+                       placeholder="+7 (123) 456-75-90">
+                {% if error %}
+                    <div class="invalid-feedback">{{ error }}</div>
+                {% endif %}
+            </div>
+            <button type="submit" class="btn btn-primary">Проверить</button>
+        </form>
+        {% if result %}
+            <div class="alert alert-success mt-4">
+                <strong>Нормализованный номер:</strong> {{ result }}
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
